@@ -19,6 +19,20 @@ docker inspect --format '{{.State.Health.Status}}' notes  # should be: healthy
 docker stop notes && docker rm notes                      # stop and remove / спиране
 ```
 
+## Start with Docker Compose / Стартиране с Docker Compose
+
+Runs the app together with PostgreSQL; notes survive restarts. / Приложението заедно с PostgreSQL; бележките оцеляват при рестарт.
+
+```bash
+cp .env.example .env            # then set your own password / после сменете паролата
+docker compose up -d --build    # build and start / изграждане и стартиране
+docker compose ps               # both should be healthy / и двете трябва да са healthy
+docker compose logs -f app      # logs (Ctrl+C to exit) / логове
+docker compose exec db sh -c 'psql -U "$POSTGRES_USER" "$POSTGRES_DB" -c "SELECT * FROM notes"'
+docker compose down             # stop, keep the data / спиране, данните остават
+docker compose down -v          # stop and DELETE the data / спиране и ИЗТРИВАНЕ на данните
+```
+
 ## Check that it works / Проверка, че работи
 
 ```bash
